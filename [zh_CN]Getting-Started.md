@@ -46,7 +46,7 @@ Install-Package TupacAmaru.Yacep
 
 ## 使用Parser分析字符串获取对应的抽象语法树 [代码](https://github.com/tupac-amaru/yacep/tree/_resource/sample_codes/sample01) 
 
-1. ### 获取Parser实例
+1. ### 注册Parser实例
    **_推荐使用接口，因为它意味着更低的耦合。如果不能使用接口，推荐使用默认实例，尽量不要手动创建Parser默认实现的实例_**
 
 
@@ -82,4 +82,46 @@ Console.Write(formatter.Format(expression))
 
 ***
 
-## 使用Compiler转换抽象语法树为可执行代码
+## 使用Compiler转换抽象语法树为可执行代码 [代码](https://github.com/tupac-amaru/yacep/tree/_resource/sample_codes/sample02)
+1. ### 注册Compiler实例
+   **_推荐使用接口，因为它意味着更低的耦合。如果不能使用接口，推荐使用默认实例，尽量不要手动创建Compiler默认实现的实例_**
+
+
+   - **示例代码**：添加[ICompiler](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Core/Compiler.Common.cs)接口的默认实现到IServiceCollection中, **推荐注册为单例**
+
+```csharp
+services.AddSingleton<TupacAmaru.Yacep.IParser, TupacAmaru.Yacep.Core.Compiler>();
+// or services.AddSingleton(TupacAmaru.Yacep.Core.Compiler.Default);
+```
+ 
+2. ### 获取抽象语法树
+   - **示例代码**：使用默认配置获取抽象语法树
+
+```csharp
+var container = context.RequestServices;
+var parser = container.GetService<TupacAmaru.Yacep.IParser>();// 获取Parser实例 
+var expression = parser.Parse(字符串表达式);
+```
+
+3. ### 转换抽象语法树为可执行对象 
+    - **示例代码**：转换抽象语法树为可执行对象 
+
+```csharp
+var container = context.RequestServices;
+var parser = container.GetService<TupacAmaru.Yacep.IParser>();// 获取Parser实例 
+var compiler = container.GetService<TupacAmaru.Yacep.ICompiler>();// 获取Compiler实例
+var expression = parser.Parse("x+y+m*12");
+var evaluator = compiler.Compile(expression);
+```
+
+4. ### 调用可执行对象方法
+    - **示例代码**：转换抽象语法树为可执行对象 
+
+```csharp
+var container = services.BuildServiceProvider();
+var parser = container.GetService<IParser>(); // 获取Parser实例 
+var compiler = container.GetService<ICompiler>(); // 获取Compiler实例
+var expression = parser.Parse("x-y+m*12");
+var evaluator = compiler.Compile(expression);
+Console.Write(evaluator.Evaluate(new { x = 110, y = 10, m = 2 }));
+```
