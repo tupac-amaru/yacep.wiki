@@ -53,19 +53,32 @@ Install-Package TupacAmaru.Yacep
    - **示例代码**：添加[IParser](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Core/Parser.cs)接口的默认实现到IServiceCollection中, **推荐注册为单例**
 
 ```csharp
- public class Startup
-    {
-        //...
-        public void ConfigureServices(IServiceCollection services)
-        {
-            //...
-            services.AddSingleton<TupacAmaru.Yacep.IParser, TupacAmaru.Yacep.Core.Parser>();
-            // or services.AddSingleton(TupacAmaru.Yacep.Core.Parser.Default);
-        }
-     //...
+services.AddSingleton<TupacAmaru.Yacep.IParser, TupacAmaru.Yacep.Core.Parser>();
+// or services.AddSingleton(TupacAmaru.Yacep.Core.Parser.Default);
 ```
  
+2. ### 获取抽象语法树
+   - **示例代码**：使用默认配置获取抽象语法树
 
+```csharp
+var container = context.RequestServices;
+var parser = container.GetService<TupacAmaru.Yacep.IParser>();// 获取Parser实例 
+var expression = parser.Parse(字符串表达式);
+```
+
+3. ### 控制台输出抽象语法树
+   [**Yacep**](https://github.com/tupac-amaru/yacep) 中实现了一个很简单的抽象语法树格式化工具，它的接口是 [IFormatter](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/IFormatter.cs)，默认实现 [Formatter](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Core/Formatter.cs)
+
+
+    - **示例代码**：控制台输出抽象语法树
+
+```csharp
+var container = context.RequestServices;
+var parser = container.GetService<TupacAmaru.Yacep.IParser>();// 获取Parser实例 
+var formatter = container.GetService<TupacAmaru.Yacep.IFormatter>();// 获取Parser实例
+var expression = parser.Parse("x+y+m*12");
+Console.Write(formatter.Format(expression))
+```
 
 ***
 
