@@ -52,11 +52,11 @@ Install-Package TupacAmaru.Yacep
 
 |Token|释义|样例|说明|
 |-|-|-|-|
-|Number|数值|`12`, `-90`, `8.9`| 数值有特殊处理以防止出现精度问题，见下表|
-|String|字符串|`'hello'`, `"world"`|同时支持单引号及双引号|
-|Literal|字面量|`true`, `flase`|支持自定义字面量，比如也可以将T映射为true|
-|Identifier|标识符|`a`, `b`|标识符会在最终代码执行时绑定到具体对象|
-|NakedFunction|裸函数|`len([1, 2])`, `sum([12, 34])`|支持自定义裸函数|
+|[Number](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ConstantExpression.cs)|数值|`12`, `-90`, `8.9`| 数值有特殊处理以防止出现精度问题，见下表|
+|[String](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ConstantExpression.cs)|字符串|`'hello'`, `"world"`|同时支持单引号及双引号|
+|[Literal](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/LiteralExpression.cs)|字面量|`true`, `flase`|支持自定义字面量，比如也可以将T映射为true|
+|[Identifier](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/IdentifierExpression.cs)|标识符|`a`, `b`|标识符会在最终代码执行时绑定到具体对象|
+|[NakedFunction](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/NakedFunctionCallExpression.cs)|裸函数|`len([1, 2])`, `sum([12, 34])`|支持自定义裸函数|
 
 
 **重要!!!** 在 _YACEP_ 中是没有带符号数字的,因为符号 `-` 可以被重定义为其他意义. 但是为了方便广大C#开发者的使用习惯,内部会按照值的大小在读取的时候动态转换类型. 如果一个整数大于 [4294967295](https://docs.microsoft.com/en-us/dotnet/api/system.uint32.maxvalue?view=netstandard-2.0) 会被读取为 `ulong` 类型,如果还大于 [2147483648](https://docs.microsoft.com/en-us/dotnet/api/system.int32.maxvalue?view=netstandard-2.0) 就会被读取为 `integer` 类型,否则就会读取为 `int` 类型.
@@ -74,13 +74,13 @@ Install-Package TupacAmaru.Yacep
 
 |表达式|释义|样例|说明|
 |-|-|-|-|
-|Unary|一元操作表达式|`!true`|一元操作|
-|Binary|二元操作表达式|`1+2`|二元操作|
-|Array|数组表达式|`[1, 2, 3]`|不区分元素类型，数组在内存中都是Object类型|
-|Condition|条件表达式|`true ? 1 : 2`|如果条件值不为bool类型，会按照下面的规则转换|
-|Member|对象成员表达式|`m.Length`|支持访问对象的成员，属性，字段，方法等|
-|Indexer|索引表达式|`m[0]`, `m['Length']`|如果是对数组或者字典对象使用索引将直接调用其索引器，否则等同于获取对象成员|
-|In|In表达式|`1 in (1, 2, 3)`|支持自定义裸函数|
+|[Unary](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/UnaryExpression.cs)|一元操作表达式|`!true`|一元操作|
+|[Binary](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/BinaryExpression.cs)|二元操作表达式|`1+2`|二元操作|
+|[Array](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ArrayExpression.cs)|数组表达式|`[1, 2, 3]`|不区分元素类型，数组在内存中都是Object类型|
+|[Conditional](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ConditionalExpression.cs)|条件表达式|`true ? 1 : 2`|如果条件值不为bool类型，会按照下面的规则转换|
+|[Member](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ObjectMemberExpression.cs)|对象成员表达式|`m.Length`|支持访问对象的成员，属性，字段，方法等|
+|[Indexer](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ObjectMemberExpression.cs)|索引表达式|`m[0]`, `m['Length']`|如果是对数组或者字典对象使用索引将直接调用其索引器，否则等同于获取对象成员|
+|[In](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/InExpression.cs)|In表达式|`1 in (1, 2, 3)`|支持自定义裸函数|
 
 **重要!!!** [**Yacep**](https://github.com/tupac-amaru/yacep) 中，小于等于0的数，空字符串以及为null的对象在转换为bool值的时候等于false。大于0的数，不为空的字符串，不为null的对象，在转换为bool值的时候等于true
 
