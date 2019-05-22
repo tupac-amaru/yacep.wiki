@@ -66,7 +66,7 @@
 |[Conditional](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ConditionalExpression.cs)|条件表达式|`true ? 1 : 2`|如果条件值不为bool类型，会按照下面的规则转换|
 |[Member](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ObjectMemberExpression.cs)|成员表达式|`m.Length`|支持访问对象的成员，属性，字段，方法等|
 |[Indexer](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ObjectMemberExpression.cs)|索引表达式|`m[0]`, `m['Length']`|如果是对数组或者字典对象使用索引将直接调用其索引器，否则等同于获取对象成员|
-|[In](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/InExpression.cs)|In表达式|`1 in (1, 2, 3)`|支持自定义裸函数|
+|[In](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/InExpression.cs)|In表达式|`1 in (1, 2, 3)`|检测一个值是否在一个数组中|
 
 **上述表达式是否生效是可 [配置](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration) 的。**
 
