@@ -1,4 +1,4 @@
-# 使用之前
+## 使用之前
 在开始使用之前，您需要对 [**Yacep**](https://github.com/tupac-amaru/yacep) 有简单的认识，**它是一个表达式解析器，且只能解析单行字符串**。
 
 如果您需要一个支持多行且包含上下文的解析器，推荐您在 [**IronLanguages**](https://github.com/IronLanguages) 中找一个喜欢的语言类型。
@@ -14,7 +14,9 @@
 
 所以您如果在找一个单行字符串的解析器，且使用的平台在以上平台中，那您可以继续阅读后面的文档。除此以外如果您对这个项目的代码有兴趣，不管是想吐槽或者是想共享一部分代码，也是非常建议继续读下去的。
 
-# 下载 [**Yacep**](https://github.com/tupac-amaru/yacep)
+***
+
+## 下载 [**Yacep**](https://github.com/tupac-amaru/yacep)
 [**Yacep**](https://github.com/tupac-amaru/yacep) 只使用 [**NuGet**](https://www.nuget.org/packages/TupacAmaru.Yacep/) 分发包，且没有使用 [**GitHub Releases**](https://github.com/tupac-amaru/yacep/releases) 来发布包的计划。这意味着你只有两种途径来活的二进制包：
 ### 使用 [**NuGet**](https://www.nuget.org/packages/TupacAmaru.Yacep/) (_推荐_)
 ``` bash
@@ -24,4 +26,20 @@ Install-Package TupacAmaru.Yacep
 **不建议使用这种方法，所以请自己研究。** 
 
 要注意的是如果需要给.net4.0这类的Framework构建可用的二进制包时，您可能需要参考 [MSBuild](https://docs.microsoft.com/en-us/visualstudio/msbuild/msbuild?view=vs-2019)。
+
+***
+
+## 核心对象
+
+[**Yacep**](https://github.com/tupac-amaru/yacep) 作为一个表达式解析器，必须具备能够将一段有效的字符串并转换成一棵抽象语法树的能力. 除此以外，还添加了把抽象语法树转换成一段可以执行的代码的能力。 流程如下图：
+
+![Flow](https://raw.githubusercontent.com/tupac-amaru/yacep/_resource/parser_flow.png)
+
+所以 [**Yacep**](https://github.com/tupac-amaru/yacep) 的有两个核心接口：
+
+|接口名称|代码|功能简介|
+|-|-|-|
+|分析解释器|[IParser](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/IParser.cs)|负责将字符串转换为抽象语法树|
+|编译器|[ICompiler](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ICompiler.cs)|负责将抽象语法树转换为可执行代码|
+
 
