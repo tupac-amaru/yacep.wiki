@@ -100,4 +100,54 @@ Console.WriteLine("one_hundred plus two_thousand is 2100".Compile(option).Evalua
     .AsReadOnly());
 //TupacAmaru.Yacep.Exceptions.ParseException:"In expression is not allowed at character 5"
 ```
+
+***
+
+## 禁用数值转换 (_不推荐禁用此特性_)
+
+在 [**Yacep**](https://github.com/tupac-amaru/yacep) 中是没有带符号数字的,因为符号 `-` 可以被重定义为其他意义. 但是为了方便广大C#开发者的使用习惯,内部会按照值的大小在读取的时候动态转换类型. 如果一个整数大于 [4294967295](https://docs.microsoft.com/en-us/dotnet/api/system.uint32.maxvalue?view=netstandard-2.0) 会被读取为 `ulong` 类型,如果还大于 [2147483648](https://docs.microsoft.com/en-us/dotnet/api/system.int32.maxvalue?view=netstandard-2.0) 就会被读取为 `integer` 类型,否则就会读取为 `int` 类型. 
+
+|数值类型|C#值类型| 描述 
+|-|-|-|
+|ulong |[UInt64](https://docs.microsoft.com/en-us/dotnet/api/system.uint64?view=netstandard-2.0)|如果一个整数大于 [4294967295](https://docs.microsoft.com/en-us/dotnet/api/system.uint32.maxvalue?view=netstandard-2.0) 会被读取为 `ulong` 类型.|
+|integer |[UInt32](https://docs.microsoft.com/en-us/dotnet/api/system.uint32?view=netstandard-2.0)|如果还大于 [2147483648](https://docs.microsoft.com/en-us/dotnet/api/system.int32.maxvalue?view=netstandard-2.0) 就会被读取为 `integer`|
+|int |[Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32?view=netstandard-2.0)|小于 [2147483648](https://docs.microsoft.com/en-us/dotnet/api/system.int32.maxvalue?view=netstandard-2.0) 的数值|
+|decimal |[Decimal](https://docs.microsoft.com/en-us/dotnet/api/system.decimal?view=netstandard-2.0)| 十进制浮点数
+
+### 此功能的实现代码：[Parser.cs#L66](https://github.com/tupac-amaru/yacep/blob/e37dda308cffc55c96904b4ac23ab074faf51fac/src/TupacAmaru.Yacep/Core/Parser.cs#L66)
+
+```csharp
+Console.WriteLine("111".Compile().EvaluateAs<object>().GetType()); //System.Int32
+Console.WriteLine("111".Compile(new ParseOption()
+                                 .NotAllowedConvertUnsignedInteger()
+                                 .AsReadOnly())
+                       .EvaluateAs<object>()
+                       .GetType()); //System.UInt64 
+```
+
+***
+
+## 自定义一元操作符
+### 内置的一元操作符
+  [**Yacep**](https://github.com/tupac-amaru/yacep) 内置了三个一元操作符( [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/UnaryOperators.cs) )
+
+|符号|释义|操作|
+|-|-|-|
+|+|正号|表示数学中的正号 [+](https://en.wikipedia.org/wiki/Plus_and_minus_signs#Plus_sign)|
+|-|负号|表示数学中的负号 [-](https://en.wikipedia.org/wiki/Plus_and_minus_signs#Minus_sign)|
+|!|非|表示一个非操作，返回一个bool值 |
+
+_**注意**_：[**Yacep**](https://github.com/tupac-amaru/yacep) 中，小于等于0的数，空字符串以及为null的对象在转换为bool值的时候等于false。大于0的数，不为空的字符串，不为null的对象，在转换为bool值的时候等于true
+
  
+ - **示例代码**：使用默认配置获取抽象语法树 [代码](https://github.com/tupac-amaru/yacep/tree/_resource/sample_codes/sample03)
+
+``` csharp
+//代码使用了Yacep内的扩展方法，Yacep所有的扩展方法都在命名空间TupacAmaru.Yacep.Extensions下
+Console.WriteLine("+m".Compile().Evaluate(new { m = 12 }));//12
+Console.WriteLine("-m".Compile().Evaluate(new { m = 12 }));//-12
+Console.WriteLine("!m".Compile().Evaluate(new { m = 12 }));//False
+```
+### 清除内置的一元操作符
+  [**Yacep**](https://github.com/tupac-amaru/yacep) 支持将内置的三个一元操作符清除掉
+
