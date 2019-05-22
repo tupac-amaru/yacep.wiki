@@ -12,7 +12,7 @@
 * Xamarin.Android 8.0
 * Universal Windows Platform 10.0.16299
 
-所以您如果在找一个单行字符串的解析器，且使用的平台在以上平台中，那您可以继续阅读后面的文档。除此以外如果您对这个项目的代码有兴趣，不管是想吐槽或者是想共享一部分代码，也是非常建议继续读下去的。
+所以您如果在找一个单行字符串的解析器，且使用的平台在以上平台中，那您可以继续阅读后面的文档。除此以外如果您对这个项目的代码有兴趣，不管是想吐槽或者是想贡献一部分代码，也是非常建议继续读下去的。
 
 ***
 
@@ -29,7 +29,7 @@ Install-Package TupacAmaru.Yacep
 
 ***
 
-## 核心对象
+## 核心功能
 
 [**Yacep**](https://github.com/tupac-amaru/yacep) 作为一个表达式解析器，必须具备能够将一段有效的字符串并转换成一棵抽象语法树的能力. 除此以外，还添加了把抽象语法树转换成一段可以执行的代码的能力。 流程如下图：
 
@@ -37,9 +37,9 @@ Install-Package TupacAmaru.Yacep
 
 所以 [**Yacep**](https://github.com/tupac-amaru/yacep) 的有两个核心接口：
 
-|接口名称|代码|功能简介|
-|-|-|-|
-|分析解释器|[IParser](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/IParser.cs)|负责将字符串转换为抽象语法树|
-|编译器|[ICompiler](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ICompiler.cs)|负责将抽象语法树转换为可执行代码|
+|对象名称|接口名称|功能简介|内部实现|
+|-|-|-|-|
+|分析解释器|[IParser](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/IParser.cs)| 基于 [词法分析](https://en.wikipedia.org/wiki/Lexical_analysis) 将字符串转换为 [抽象语法树](https://en.wikipedia.org/wiki/Abstract_syntax_tree) | [Parser.cs](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Core/Parser.cs)|
+|编译器|[ICompiler](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ICompiler.cs)| 利用 [Emit](https://docs.microsoft.com/zh-cn/dotnet/api/system.reflection.emit?view=netcore-2.2) 将 [抽象语法树](https://en.wikipedia.org/wiki/Abstract_syntax_tree) 转换为 [Common Intermediate Language](https://en.wikipedia.org/wiki/Common_Intermediate_Language)|[Compiler.cs](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Core/Compiler.Common.cs)|
 
 
