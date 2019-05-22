@@ -58,11 +58,11 @@
 
 |表达式|释义|样例|说明|
 |-|-|-|-|
-|[Unary](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/UnaryExpression.cs)|一元操作表达式|`!true`|一元操作|
-|[Binary](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/BinaryExpression.cs)|二元操作表达式|`1+2`|二元操作|
+|[Unary](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/UnaryExpression.cs)|一元操作|`!true`|支持自定义一元操作符|
+|[Binary](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/BinaryExpression.cs)|二元操作|`1+2`|支持自定义二元操作符，且支持优先级(数字越小优先级越低)|
 |[Array](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ArrayExpression.cs)|数组表达式|`[1, 2, 3]`|不区分元素类型，数组在内存中都是Object类型|
 |[Conditional](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ConditionalExpression.cs)|条件表达式|`true ? 1 : 2`|如果条件值不为bool类型，会按照下面的规则转换|
-|[Member](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ObjectMemberExpression.cs)|对象成员表达式|`m.Length`|支持访问对象的成员，属性，字段，方法等|
+|[Member](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ObjectMemberExpression.cs)|成员表达式|`m.Length`|支持访问对象的成员，属性，字段，方法等|
 |[Indexer](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ObjectMemberExpression.cs)|索引表达式|`m[0]`, `m['Length']`|如果是对数组或者字典对象使用索引将直接调用其索引器，否则等同于获取对象成员|
 |[In](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/InExpression.cs)|In表达式|`1 in (1, 2, 3)`|支持自定义裸函数|
 
