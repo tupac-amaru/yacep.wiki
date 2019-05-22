@@ -42,11 +42,8 @@ Install-Package TupacAmaru.Yacep
 |分析解释器|[IParser](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/IParser.cs)| 基于 [词法分析](https://en.wikipedia.org/wiki/Lexical_analysis) 将字符串转换为 [抽象语法树](https://en.wikipedia.org/wiki/Abstract_syntax_tree) | [Parser.cs](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Core/Parser.cs)|
 |编译器|[ICompiler](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ICompiler.cs)| 利用 [Emit](https://docs.microsoft.com/zh-cn/dotnet/api/system.reflection.emit?view=netcore-2.2) 将 [抽象语法树](https://en.wikipedia.org/wiki/Abstract_syntax_tree) 转换为 [IL](https://en.wikipedia.org/wiki/Common_Intermediate_Language)|[Compiler.cs](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Core/Compiler.Common.cs)|
 
-***
 
-## 使用Parser分析字符串获取对应的抽象语法树 [代码](https://github.com/tupac-amaru/yacep/tree/_resource/sample_codes/sample01) 
-
- [**Yacep**](https://github.com/tupac-amaru/yacep) 当前实现的 [Parser](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Core/Parser.cs) 支持5种Token，7种表达式。
+ **重要!!!** [**Yacep**](https://github.com/tupac-amaru/yacep) 当前实现的 [Parser](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Core/Parser.cs) 可以支持5种Token，7种表达式。
 
 ### 5种Token
 
@@ -85,6 +82,12 @@ Install-Package TupacAmaru.Yacep
 上述表达式是否生效是可 [配置](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration) 的。
 
 **重要!!!** [**Yacep**](https://github.com/tupac-amaru/yacep) 中，小于等于0的数，空字符串以及为null的对象在转换为bool值的时候等于false。大于0的数，不为空的字符串，不为null的对象，在转换为bool值的时候等于true
+
+
+
+***
+
+## 使用Parser分析字符串获取对应的抽象语法树 [代码](https://github.com/tupac-amaru/yacep/tree/_resource/sample_codes/sample01) 
 
 
 
