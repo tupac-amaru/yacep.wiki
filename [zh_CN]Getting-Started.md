@@ -16,19 +16,6 @@
 
 ***
 
-## 下载 [**Yacep**](https://github.com/tupac-amaru/yacep)
-[**Yacep**](https://github.com/tupac-amaru/yacep) 只使用 [**NuGet**](https://www.nuget.org/packages/TupacAmaru.Yacep/) 分发包，且没有使用 [**GitHub Releases**](https://github.com/tupac-amaru/yacep/releases) 来发布包的计划。这意味着你只有两种途径来活的二进制包：
-### 使用 [**NuGet**](https://www.nuget.org/packages/TupacAmaru.Yacep/) (_推荐_)
-``` bash
-Install-Package TupacAmaru.Yacep 
-```
-### 使用 [**源码**](https://github.com/tupac-amaru/yacep) 自行构建
-**不建议使用这种方法，所以请自己研究。** 
-
-要注意的是如果需要给.net4.0这类的Framework构建可用的二进制包时，您可能需要参考 [MSBuild](https://docs.microsoft.com/en-us/visualstudio/msbuild/msbuild?view=vs-2019)。
-
-***
-
 ## 核心功能
 
 [**Yacep**](https://github.com/tupac-amaru/yacep) 作为一个表达式解析器，必须具备能够将一段有效的字符串并转换成一棵抽象语法树的能力. 除此以外还实现了一个简单的编译器，支持将抽象语法树转换成一段可以执行的代码的能力。 解析器与编译的关系如下图：
@@ -83,7 +70,19 @@ Install-Package TupacAmaru.Yacep
 
 **重要!!!** [**Yacep**](https://github.com/tupac-amaru/yacep) 中，小于等于0的数，空字符串以及为null的对象在转换为bool值的时候等于false。大于0的数，不为空的字符串，不为null的对象，在转换为bool值的时候等于true
 
+***
 
+
+## 下载 [**Yacep**](https://github.com/tupac-amaru/yacep)
+[**Yacep**](https://github.com/tupac-amaru/yacep) 只使用 [**NuGet**](https://www.nuget.org/packages/TupacAmaru.Yacep/) 分发包，且没有使用 [**GitHub Releases**](https://github.com/tupac-amaru/yacep/releases) 来发布包的计划。这意味着你只有两种途径来活的二进制包：
+### 使用 [**NuGet**](https://www.nuget.org/packages/TupacAmaru.Yacep/) (_推荐_)
+``` bash
+Install-Package TupacAmaru.Yacep 
+```
+### 使用 [**源码**](https://github.com/tupac-amaru/yacep) 自行构建
+**不建议使用这种方法，所以请自己研究。** 
+
+要注意的是如果需要给.net4.0这类的Framework构建可用的二进制包时，您可能需要参考 [MSBuild](https://docs.microsoft.com/en-us/visualstudio/msbuild/msbuild?view=vs-2019)。
 
 ***
 
