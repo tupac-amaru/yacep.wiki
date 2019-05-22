@@ -59,7 +59,7 @@ Install-Package TupacAmaru.Yacep
 |[NakedFunction](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/NakedFunctionCallExpression.cs)|裸函数|`len([1, 2])`, `sum([12, 34])`|支持自定义裸函数|
 
 
-**重要!!!** 在 _YACEP_ 中是没有带符号数字的,因为符号 `-` 可以被重定义为其他意义. 但是为了方便广大C#开发者的使用习惯,内部会按照值的大小在读取的时候动态转换类型. 如果一个整数大于 [4294967295](https://docs.microsoft.com/en-us/dotnet/api/system.uint32.maxvalue?view=netstandard-2.0) 会被读取为 `ulong` 类型,如果还大于 [2147483648](https://docs.microsoft.com/en-us/dotnet/api/system.int32.maxvalue?view=netstandard-2.0) 就会被读取为 `integer` 类型,否则就会读取为 `int` 类型.
+**重要!!!** 在 _YACEP_ 中是没有带符号数字的,因为符号 `-` 可以被重定义为其他意义. 但是为了方便广大C#开发者的使用习惯,内部会按照值的大小在读取的时候动态转换类型. 如果一个整数大于 [4294967295](https://docs.microsoft.com/en-us/dotnet/api/system.uint32.maxvalue?view=netstandard-2.0) 会被读取为 `ulong` 类型,如果还大于 [2147483648](https://docs.microsoft.com/en-us/dotnet/api/system.int32.maxvalue?view=netstandard-2.0) 就会被读取为 `integer` 类型,否则就会读取为 `int` 类型. 这个特性可 [配置](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration) 的。
 
  
 |数值类型|C#值类型| 描述 
@@ -81,6 +81,8 @@ Install-Package TupacAmaru.Yacep
 |[Member](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ObjectMemberExpression.cs)|对象成员表达式|`m.Length`|支持访问对象的成员，属性，字段，方法等|
 |[Indexer](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ObjectMemberExpression.cs)|索引表达式|`m[0]`, `m['Length']`|如果是对数组或者字典对象使用索引将直接调用其索引器，否则等同于获取对象成员|
 |[In](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/InExpression.cs)|In表达式|`1 in (1, 2, 3)`|支持自定义裸函数|
+
+上述表达式是否生效是可 [配置](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration) 的。
 
 **重要!!!** [**Yacep**](https://github.com/tupac-amaru/yacep) 中，小于等于0的数，空字符串以及为null的对象在转换为bool值的时候等于false。大于0的数，不为空的字符串，不为null的对象，在转换为bool值的时候等于true
 
