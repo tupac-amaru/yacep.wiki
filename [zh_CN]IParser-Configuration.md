@@ -111,7 +111,7 @@ Console.WriteLine("one_hundred plus two_thousand is 2100".Compile(option).Evalua
 
 ## 禁用数值转换 (_不推荐禁用此特性_)
 
-在 [**Yacep**](https://github.com/tupac-amaru/yacep) 中是没有带符号数字的,因为符号 `-` 可以被重定义为其他意义. 但是为了方便广大C#开发者的使用习惯,内部会按照值的大小在读取的时候动态转换类型. 如果一个整数大于 [4294967295](https://docs.microsoft.com/en-us/dotnet/api/system.uint32.maxvalue?view=netstandard-2.0) 会被读取为 `ulong` 类型,如果还大于 [2147483648](https://docs.microsoft.com/en-us/dotnet/api/system.int32.maxvalue?view=netstandard-2.0) 就会被读取为 `integer` 类型,否则就会读取为 `int` 类型. 
+在 [**Yacep**](https://github.com/tupac-amaru/yacep) 中是没有带符号数字的,因为符号 `-` 可以被重定义为其他意义. 但是为了方便广大C#开发者的使用习惯,内部会按照值的大小在读取的时候动态转换类型. 如果一个整数大于 [4294967295](https://docs.microsoft.com/en-us/dotnet/api/system.uint32.maxvalue?view=netstandard-2.0) 会被读取为 `ulong` 类型,如果还大于 [2147483648](https://docs.microsoft.com/en-us/dotnet/api/system.int32.maxvalue?view=netstandard-2.0) 就会被读取为 `integer` 类型,否则就会读取为 `int` 类型. 如果禁用数值转换，[**Yacep**](https://github.com/tupac-amaru/yacep)会将读取到数值统一按照ulong类型处理。
 
 |数值类型|C#值类型| 描述 
 |-|-|-|
