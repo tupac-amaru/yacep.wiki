@@ -1,7 +1,13 @@
 # IParser配置
 
 ## [ReadOnlyParseOption](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ReadOnlyParseOption.cs)
-  只读配置对象 [ReadOnlyParseOption](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ReadOnlyParseOption.cs) 为  [IParser](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/IParser.cs) 提供了在分析解析字符串所需的全部配置， 配置大致分为三类。
+
+### 为什么配置时只读的？  
+   为了保证在 [**Yacep**](https://github.com/tupac-amaru/yacep) 分析的结果在转换为可执行代码时尽量少出现一些问题， [ReadOnlyParseOption](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ReadOnlyParseOption.cs) 对象一旦创建，其内部的属性都是只读的。
+
+### 可以配置哪些功能？  
+
+只读配置对象 [ReadOnlyParseOption](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ReadOnlyParseOption.cs) 为  [IParser](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/IParser.cs) 提供了在分析解析字符串所需的全部配置， 配置大致分为三类。
 
 ### 第一类是禁止对一些特征字符串处理能力。
 ### 第二类是一系列的自定义功能，包含自定义一元及二元操作符，函数，字面值等。 
@@ -11,7 +17,7 @@
 
 ## 辅助类 [ParseOption](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ParseOption.cs) 和 [ParseOptionExtension](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Extensions/ParseOptionExtension.cs)
 
-为了保证在 [**Yacep**](https://github.com/tupac-amaru/yacep) 分析的结果在转换为可执行代码时尽量少出现一些问题， [ReadOnlyParseOption](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ReadOnlyParseOption.cs) 对象一旦创建，其内部的属性都是只读的。
+
 
 [ParseOption](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ParseOption.cs) 为辅助构建 [ReadOnlyParseOption](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ReadOnlyParseOption.cs) 而添加的一个类。而 [ParseOptionExtension](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Extensions/ParseOptionExtension.cs) 为辅助构建 [ParseOption](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ParseOption.cs) 而添加的一个类。
 
