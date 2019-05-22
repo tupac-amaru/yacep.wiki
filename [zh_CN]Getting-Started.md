@@ -18,7 +18,7 @@
 
 ## 核心功能
 
-[**Yacep**](https://github.com/tupac-amaru/yacep) 作为一个表达式解析器，必须具备能够将一段有效的字符串并转换成一棵抽象语法树的能力. 除此以外还实现了一个简单的编译器，支持将抽象语法树转换成一段可以执行的代码的能力。 解析器与编译的关系如下图：
+[**Yacep**](https://github.com/tupac-amaru/yacep) 作为一个表达式解析器，具备能够将一段有效的字符串并转换成一棵抽象语法树的能力. 除此以外还实现了一个简单的编译器，支持将抽象语法树转换成一段可以执行的代码的能力。 解析器与编译的关系如下图：
 
 ![Flow](https://raw.githubusercontent.com/tupac-amaru/yacep/_resource/parser_flow.png)
 
