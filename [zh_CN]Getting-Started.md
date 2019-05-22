@@ -42,4 +42,31 @@ Install-Package TupacAmaru.Yacep
 |分析解释器|[IParser](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/IParser.cs)| 基于 [词法分析](https://en.wikipedia.org/wiki/Lexical_analysis) 将字符串转换为 [抽象语法树](https://en.wikipedia.org/wiki/Abstract_syntax_tree) | [Parser.cs](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Core/Parser.cs)|
 |编译器|[ICompiler](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ICompiler.cs)| 利用 [Emit](https://docs.microsoft.com/zh-cn/dotnet/api/system.reflection.emit?view=netcore-2.2) 将 [抽象语法树](https://en.wikipedia.org/wiki/Abstract_syntax_tree) 转换为 [IL](https://en.wikipedia.org/wiki/Common_Intermediate_Language)|[Compiler.cs](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Core/Compiler.Common.cs)|
 
+***
 
+## 使用Parser分析字符串获取对应的抽象语法树
+
+1. ### 获取Parser实例
+   **_推荐使用接口，因为它意味着更低的耦合。如果不能使用接口，推荐使用默认实例，尽量不要手动创建Parser默认实现的实例_**
+
+
+   - **示例代码**：添加[IParser](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Core/Parser.cs)接口的默认实现到IServiceCollection中, **推荐注册为单例**
+
+```csharp
+ public class Startup
+    {
+        //...
+        public void ConfigureServices(IServiceCollection services)
+        {
+            //...
+            services.AddSingleton<TupacAmaru.Yacep.IParser, TupacAmaru.Yacep.Core.Parser>();
+            // or services.AddSingleton(TupacAmaru.Yacep.Core.Parser.Default);
+        }
+     //...
+```
+ 
+
+
+***
+
+## 使用Compiler转换抽象语法树为可执行代码
