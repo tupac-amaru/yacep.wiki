@@ -7,7 +7,7 @@
 
 **通常的用法**是使用 [new](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/new-operator) 操作或 [ParseOption.CreateOption](https://github.com/tupac-amaru/yacep/blob/5a07c712cfcd5b678960458fdf305ef3ddbd9cfe/src/TupacAmaru.Yacep/ParseOption.cs#L119) 方法创建一个新的 [ParseOption](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ParseOption.cs) 对象，然后通过 [ParseOptionExtension](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Extensions/ParseOptionExtension.cs) 的扩展方法为 [ParseOption](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ParseOption.cs) 设置配置值，最后调用 [AsReadOnly](https://github.com/tupac-amaru/yacep/blob/5a07c712cfcd5b678960458fdf305ef3ddbd9cfe/src/TupacAmaru.Yacep/ParseOption.cs#L112) 方法来构建一个只读的配置  [ReadOnlyParseOption](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ReadOnlyParseOption.cs) 。
 
-   - **示例代码**：构建[ReadOnlyParseOption](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ReadOnlyParseOption.cs)
+   - **示例[代码](https://github.com/tupac-amaru/yacep/tree/_resource/sample_codes/sample04)**：构建和使用 [ReadOnlyParseOption](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ReadOnlyParseOption.cs) 
 ```csharp
 var option = new ParseOption()
     .NotAllowedArrayExpression() //不允许分析包含数组表达式的字符串
