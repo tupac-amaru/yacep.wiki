@@ -30,7 +30,7 @@
 |编译器|[ICompiler](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ICompiler.cs)| 利用 [Emit](https://docs.microsoft.com/zh-cn/dotnet/api/system.reflection.emit?view=netcore-2.2) 将 [抽象语法树](https://en.wikipedia.org/wiki/Abstract_syntax_tree) 转换为 [IL](https://en.wikipedia.org/wiki/Common_Intermediate_Language)|[Compiler.cs](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Core/Compiler.Common.cs)|
 
 
- **重要!!!** [**Yacep**](https://github.com/tupac-amaru/yacep) 当前实现的 [Parser](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Core/Parser.cs) 可以支持5种Token，7种表达式。
+[**Yacep**](https://github.com/tupac-amaru/yacep) 当前实现的 [Parser](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Core/Parser.cs) 可以支持5种Token，7种表达式。
 
 ### 5种Token
 
