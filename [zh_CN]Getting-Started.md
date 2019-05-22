@@ -44,7 +44,7 @@ Install-Package TupacAmaru.Yacep
 
 ***
 
-## 使用Parser分析字符串获取对应的抽象语法树
+## 使用Parser分析字符串获取对应的抽象语法树 [代码](https://github.com/tupac-amaru/yacep/tree/_resource/sample_codes/sample01) 
 
 1. ### 获取Parser实例
    **_推荐使用接口，因为它意味着更低的耦合。如果不能使用接口，推荐使用默认实例，尽量不要手动创建Parser默认实现的实例_**
