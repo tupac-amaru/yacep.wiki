@@ -36,7 +36,7 @@ Console.WriteLine("one_hundred plus two_thousand is 2100".Compile(option).Evalua
 ***
 
 ## 禁止能力
- **禁止能力是一系列当 [**Yacep**](https://github.com/tupac-amaru/yacep) 在做字符串分析解析时，不提供分析解析能力的选项。在解析不被允许的字符串时，[**Yacep**](https://github.com/tupac-amaru/yacep) 将会报错处理。**
+ **禁止能力是禁止 [**Yacep**](https://github.com/tupac-amaru/yacep) 对一些特征字符串处理能力。在遇到特征字符串时，[**Yacep**](https://github.com/tupac-amaru/yacep) 将会报错处理。**
 
 
 1. ### 不允许对数组表达式进行分析解析
