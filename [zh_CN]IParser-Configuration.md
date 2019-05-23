@@ -147,9 +147,29 @@ Console.WriteLine("111".Compile(new ParseOption()
   [**Yacep**](https://github.com/tupac-amaru/yacep) 支持将内置的三个字面量清除掉
  使用new方法创建的ParseOption会不带任何内置字面量, 在调用 [ParseOption.CreateOption](https://github.com/tupac-amaru/yacep/blob/5a07c712cfcd5b678960458fdf305ef3ddbd9cfe/src/TupacAmaru.Yacep/ParseOption.cs#L119) 方法的时候设置参数 `addDefaultLiteralValues` 为 `false` 则不会添加任何内置字面量
 
-### 自定义字面量 [代码](https://github.com/tupac-amaru/yacep/blob/_resource/sample_codes/sample06)
+### 自定义字面量 [代码](https://github.com/tupac-amaru/yacep/tree/_resource/sample_codes/sample06)
 
-
+- 添加符号为字面量
+```csharp
+Console.WriteLine("π".Compile(new ParseOption()
+                                .AddLiteralValue("π", Math.PI) //数值π
+                                .AsReadOnly())
+                    .EvaluateAs<double>()); //3.14159265358979
+```
+- 添加字符为字面量
+```csharp
+Console.WriteLine("T".Compile(new ParseOption()
+                             .AddLiteralValue("T", "T is a very long string") //数值π
+                            .AsReadOnly())
+                    .EvaluateAs<string>()); //T is a very long string
+```
+- 添加字符串为字面量
+```csharp
+Console.WriteLine("os_version".Compile(new ParseOption()
+                                .AddLiteralValue("os_version", Environment.OSVersion.Version) //操作系统版本
+                                .AsReadOnly())
+                    .EvaluateAs<Version>()); //10.0.18362.0
+```
 
 ***
  
