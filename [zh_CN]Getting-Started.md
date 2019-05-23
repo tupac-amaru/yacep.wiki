@@ -40,7 +40,7 @@
 |[String](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ConstantExpression.cs)|字符串|`'hello'`, `"world"`|同时支持单引号及双引号|
 |[Literal](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/LiteralExpression.cs)|字面量|`true`, `flase`|支持自定义字面量，比如也可以将T映射为true|
 |[Identifier](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/IdentifierExpression.cs)|标识符|`a`, `b`|标识符会在最终代码执行时绑定到具体对象|
-|[NakedFunction](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/NakedFunctionCallExpression.cs)|裸函数|`len([1, 2])`, `sum([12, 34])`|支持自定义裸函数|
+|[NakedFunction](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/NakedFunctionCallExpression.cs)|函数|`len([1, 2])`, `sum([12, 34])`|支持自定义函数|
 
 
 **重要!!!** [**Yacep**](https://github.com/tupac-amaru/yacep) 中是没有带符号数字的,因为符号 `-` 可以被重定义为其他意义. 但是为了方便广大C#开发者的使用习惯,内部会按照值的大小在读取的时候动态转换类型. 如果一个整数大于 [4294967295](https://docs.microsoft.com/en-us/dotnet/api/system.uint32.maxvalue?view=netstandard-2.0) 会被读取为 `ulong` 类型,如果还大于 [2147483648](https://docs.microsoft.com/en-us/dotnet/api/system.int32.maxvalue?view=netstandard-2.0) 就会被读取为 `integer` 类型,否则就会读取为 `int` 类型. 
@@ -56,7 +56,7 @@
 |decimal |[Decimal](https://docs.microsoft.com/en-us/dotnet/api/system.decimal?view=netstandard-2.0)| 十进制浮点数
 
 
-### 7种表达式
+### 5种表达式
 
 |表达式|释义|样例|说明|
 |-|-|-|-|
