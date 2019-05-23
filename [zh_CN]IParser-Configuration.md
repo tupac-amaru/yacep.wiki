@@ -221,7 +221,7 @@ Console.WriteLine("L'hello'".Compile(option).EvaluateAs<int>()); //5
 ```
 - 添加字符串为一元操作符(_不推荐_)
 
-  不推荐添加字符串为一元操作符,这种情况会降低表达式的可读性,推荐添加裸函数
+  不推荐添加字符串为一元操作符,这种情况会降低表达式的可读性,推荐使用自定义函数
 ```csharp
 var option = new ParseOption()
     .AddUnaryOperator("LengthOf", value => (value as string)?.Length ?? 0) //获取字符串长度
@@ -287,3 +287,7 @@ Console.WriteLine("'hello' concat 'world'".Compile(new ParseOption()
 ```
 
 ***
+
+### 自定义函数
+### 内置的二元操作符
+  [**Yacep**](https://github.com/tupac-amaru/yacep) 内置了13个二元操作符( [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/BinaryOperators.cs) )
