@@ -1,3 +1,5 @@
+
+# [Home](https://github.com/tupac-amaru/yacep/wiki)
 # 中文
 ## 新手入门
 * [使用之前](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DGetting-Started#%E4%BD%BF%E7%94%A8%E4%B9%8B%E5%89%8D)
