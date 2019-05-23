@@ -38,7 +38,7 @@
 |-|-|-|-|
 |[Number](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ConstantExpression.cs)|数值|`12`, `-90`, `8.9`| 数值有特殊处理以防止出现精度问题，见下表|
 |[String](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/ConstantExpression.cs)|字符串|`'hello'`, `"world"`|同时支持单引号及双引号|
-|[Literal](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/LiteralExpression.cs)|字面量|`true`, `flase`|支持自定义字面量，比如也可以将T映射为true|
+|[Literal](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/LiteralExpression.cs)|字面量|`true`, `false`|支持自定义字面量，比如也可以将T映射为true|
 |[Identifier](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/IdentifierExpression.cs)|标识符|`a`, `b`|标识符会在最终代码执行时绑定到具体对象|
 |[NakedFunction](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/Expressions/NakedFunctionCallExpression.cs)|函数|`len([1, 2])`, `sum([12, 34])`|支持自定义函数|
 
