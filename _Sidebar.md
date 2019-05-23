@@ -10,6 +10,7 @@
 * [下载 Yacep](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DGetting-Started#%E4%B8%8B%E8%BD%BD-yacep)
 * [使用Parser](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DGetting-Started#%E4%BD%BF%E7%94%A8parser%E5%88%86%E6%9E%90%E5%AD%97%E7%AC%A6%E4%B8%B2%E8%8E%B7%E5%8F%96%E5%AF%B9%E5%BA%94%E7%9A%84%E6%8A%BD%E8%B1%A1%E8%AF%AD%E6%B3%95%E6%A0%91-%E4%BB%A3%E7%A0%81)
 * [使用Compiler](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DGetting-Started#%E4%BD%BF%E7%94%A8compiler%E8%BD%AC%E6%8D%A2%E6%8A%BD%E8%B1%A1%E8%AF%AD%E6%B3%95%E6%A0%91%E4%B8%BA%E5%8F%AF%E6%89%A7%E8%A1%8C%E4%BB%A3%E7%A0%81-%E4%BB%A3%E7%A0%81)
+
 ## 词法分析配置
 
 * [配置对象](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#readonlyparseoption)
@@ -41,5 +42,14 @@
        * [9个日期类函数](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#9%E4%B8%AA%E6%97%A5%E6%9C%9F%E7%B1%BB%E5%87%BD%E6%95%B0-%E5%AE%9E%E7%8E%B0%E4%BB%A3%E7%A0%81)
     * [清除内置的函数](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#%E6%B8%85%E9%99%A4%E5%86%85%E7%BD%AE%E7%9A%84%E5%87%BD%E6%95%B0)
     * [自定义函数](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#%E8%87%AA%E5%AE%9A%E4%B9%89%E5%87%BD%E6%95%B0-%E4%BB%A3%E7%A0%81)
+
+## 编译配置
+* [运行时绑定](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DCompiler-Configuration#%E8%BF%90%E8%A1%8C%E6%97%B6%E7%BB%91%E5%AE%9A)
+* [修改运行时绑定](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DCompiler-Configuration#%E4%BF%AE%E6%94%B9%E8%BF%90%E8%A1%8C%E6%97%B6%E7%BB%91%E5%AE%9A)
+   * [条件表达式](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DCompiler-Configuration#%E6%9D%A1%E4%BB%B6%E8%A1%A8%E8%BE%BE%E5%BC%8F)
+   * [In表达式](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DCompiler-Configuration#in%E8%A1%A8%E8%BE%BE%E5%BC%8F)
+   * [成员表达式](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DCompiler-Configuration#%E6%88%90%E5%91%98%E8%A1%A8%E8%BE%BE%E5%BC%8F)
+   * [索引表达式](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DCompiler-Configuration#%E7%B4%A2%E5%BC%95%E8%A1%A8%E8%BE%BE%E5%BC%8F)
+   * [函数调用表达式](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DCompiler-Configuration#%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8%E8%A1%A8%E8%BE%BE%E5%BC%8F)
 # English
 _TBD_
