@@ -51,5 +51,3 @@
    * [成员表达式](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DCompiler-Configuration#%E6%88%90%E5%91%98%E8%A1%A8%E8%BE%BE%E5%BC%8F)
    * [索引表达式](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DCompiler-Configuration#%E7%B4%A2%E5%BC%95%E8%A1%A8%E8%BE%BE%E5%BC%8F)
    * [函数调用表达式](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DCompiler-Configuration#%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8%E8%A1%A8%E8%BE%BE%E5%BC%8F)
-# English
-_TBD_
