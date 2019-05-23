@@ -26,6 +26,7 @@
 * [禁用数值转换](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#%E7%A6%81%E7%94%A8%E6%95%B0%E5%80%BC%E8%BD%AC%E6%8D%A2-%E4%B8%8D%E6%8E%A8%E8%8D%90%E7%A6%81%E7%94%A8%E6%AD%A4%E7%89%B9%E6%80%A7)
 * [自定义字面值](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#%E8%87%AA%E5%AE%9A%E4%B9%89%E5%AD%97%E9%9D%A2%E5%80%BC)
     * [内置的字面值](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#%E5%86%85%E7%BD%AE%E7%9A%84%E5%AD%97%E9%9D%A2%E5%80%BC)
+         * [3个字面值](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#%E5%86%85%E7%BD%AE%E7%9A%84%E5%AD%97%E9%9D%A2%E5%80%BC)
     * [清除内置的字面量](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#%E6%B8%85%E9%99%A4%E5%86%85%E7%BD%AE%E7%9A%84%E5%AD%97%E9%9D%A2%E9%87%8F)
     * [自定义字面量](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#%E8%87%AA%E5%AE%9A%E4%B9%89%E5%AD%97%E9%9D%A2%E9%87%8F-%E4%BB%A3%E7%A0%81)
 * [自定义一元操作符](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#%E8%87%AA%E5%AE%9A%E4%B9%89%E4%B8%80%E5%85%83%E6%93%8D%E4%BD%9C%E7%AC%A6)
