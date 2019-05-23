@@ -247,8 +247,8 @@ Console.WriteLine("LengthOf'hello'".Compile(option).EvaluateAs<int>()); //5
 |>|大于判定|[大于运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/comparison-operators#greater-than-operator-)|4|
 |<=|小于等于判定|[小于等于运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/comparison-operators#less-than-or-equal-operator-)|4|
 |>=|大于等于判定|[小于等于运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/comparison-operators#greater-than-or-equal-operator-)|4|
-|+|加运算符,支持数值与数值相加,也支持字符串相加|[加运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/addition-operator)|5|
+|+|加运算符,支持数值与数值相加<br/>也支持字符串相加|[加运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/addition-operator)|5|
 |-|减运算符|[减运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/subtraction-operator)|5|
-|*|乘运算符,支持数值与数值相乘,也支持字符串与数值相乘(表重复字符串的次数)|[乘运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/arithmetic-operators#multiplication-operator-)|6|
+|*|乘运算符,支持数值与数值相乘<br/>也支持字符串与数值相乘(表重复字符串的次数)|[乘运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/arithmetic-operators#multiplication-operator-)|6|
 |/|除运算符|[除运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/arithmetic-operators#division-operator-)|6|
 |%|求余运算符|[求余运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/arithmetic-operators#remainder-operator-)|6|
