@@ -290,7 +290,7 @@ Console.WriteLine("'hello' concat 'world'".Compile(new ParseOption()
 
 ## 自定义函数
 ### 内置的函数
-  [**Yacep**](https://github.com/tupac-amaru/yacep) 内置了两类函数, 一类是统计类函数( [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/StatisticsFunctions.cs) ), 一类是日期函数( [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/DateAndTimeFunctions.cs) )
+  [**Yacep**](https://github.com/tupac-amaru/yacep) 内置了两类函数, 一类是统计类函数( [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/StatisticsFunctions.cs) ), 一类是日期类函数( [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/DateAndTimeFunctions.cs) )
 
 #### 5个统计类函数 [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/StatisticsFunctions.cs) 
 |函数|释义|操作|
@@ -301,7 +301,7 @@ Console.WriteLine("'hello' concat 'world'".Compile(new ParseOption()
 |sum|求和|求一个数值数组的和|
 |avg|均值|求一个数值数组的均值|
 
-#### 9个日期函数 [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/DateAndTimeFunctions.cs)
+#### 9个日期类函数 [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/DateAndTimeFunctions.cs)
 
 |函数|释义|操作|返回值类型|
 |-|-|-|-|
@@ -314,3 +314,9 @@ Console.WriteLine("'hello' concat 'world'".Compile(new ParseOption()
 |hour|获取当前小时的数值|等同于`DateTime.Now.Hour`|数值| 
 |minute|获取当前分钟的数值|等同于`DateTime.Now.Minute`|数值| 
 |second|获取当前秒的数值|等同于`DateTime.Now.Second`|数值| 
+
+
+### 清除内置的函数
+  [**Yacep**](https://github.com/tupac-amaru/yacep) 支持将内置的14个二元操作符清除掉 
+ 使用new方法创建的ParseOption会不带任何内置一元操作符, 在调用 [ParseOption.CreateOption](https://github.com/tupac-amaru/yacep/blob/5a07c712cfcd5b678960458fdf305ef3ddbd9cfe/src/TupacAmaru.Yacep/ParseOption.cs#L119) 方法的时候设置参数 `addStatisticsFunctions` 为 `false` 则不会添加任何内置的统计类函数,设置参数 `addDateAndTimeFunctions` 为 `false` 则不会添加任何内置的日期类函数
+
