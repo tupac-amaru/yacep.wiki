@@ -1,4 +1,4 @@
-# IParser配置
+# 词法分析配置
 
 ## [ReadOnlyParseOption](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ReadOnlyParseOption.cs)
 
@@ -133,7 +133,7 @@ Console.WriteLine("111".Compile(new ParseOption()
 
 ***
 
-## 自定义一元操作符
+## 配置一元操作符
 ### 内置的一元操作符
   [**Yacep**](https://github.com/tupac-amaru/yacep) 内置了三个一元操作符( [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/UnaryOperators.cs) )
 
@@ -157,3 +157,29 @@ Console.WriteLine("!m".Compile().Evaluate(new { m = 12 }));//False
 ### 清除内置的一元操作符
   [**Yacep**](https://github.com/tupac-amaru/yacep) 支持将内置的三个一元操作符清除掉
 
+### 自定义一元操作符
+
+- 添加符号为一元操作符
+```csharp
+var option = new ParseOption()
+    .AddUnaryOperator("#", value => (value as string)?.Length ?? 0) //获取字符串长度
+    .AsReadOnly();
+Console.WriteLine("#'hello'".Compile(option).EvaluateAs<int>()); //5
+```
+
+- 添加字符为一元操作符
+```csharp
+var option = new ParseOption()
+    .AddUnaryOperator("L", value => (value as string)?.Length ?? 0) //获取字符串长度
+    .AsReadOnly();
+Console.WriteLine("L'hello'".Compile(option).EvaluateAs<int>()); //5
+```
+- 添加字符串为一元操作符(_不推荐_)
+
+  不推荐添加字符串为一元操作符,这种情况会降低表达式的可读性,推荐添加裸函数
+```csharp
+var option = new ParseOption()
+    .AddUnaryOperator("LengthOf", value => (value as string)?.Length ?? 0) //获取字符串长度
+    .AsReadOnly();
+Console.WriteLine("LengthOf'hello'".Compile(option).EvaluateAs<int>()); //5
+```
