@@ -149,6 +149,8 @@ Console.WriteLine("111".Compile(new ParseOption()
 
 ### 自定义字面量 [代码](https://github.com/tupac-amaru/yacep/tree/_resource/sample_codes/sample06)
 
+**重要!!!** 字面量不能包含空格,字面量的值不能是委托类型
+
 - 添加符号为字面量
 ```csharp
 Console.WriteLine("π".Compile(new ParseOption()
@@ -159,7 +161,7 @@ Console.WriteLine("π".Compile(new ParseOption()
 - 添加字符为字面量
 ```csharp
 Console.WriteLine("T".Compile(new ParseOption()
-                             .AddLiteralValue("T", "T is a very long string") //数值π
+                             .AddLiteralValue("T", "T is a very long string") //长字符串
                             .AsReadOnly())
                     .EvaluateAs<string>()); //T is a very long string
 ```
@@ -175,7 +177,7 @@ Console.WriteLine("os_version".Compile(new ParseOption()
  
 ## 自定义一元操作符
 ### 内置的一元操作符
-  [**Yacep**](https://github.com/tupac-amaru/yacep) 内置了三个一元操作符( [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/UnaryOperators.cs) )
+  [**Yacep**](https://github.com/tupac-amaru/yacep) 内置了3个一元操作符( [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/UnaryOperators.cs) )
 
 |符号|释义|操作|
 |-|-|-|
@@ -195,10 +197,12 @@ Console.WriteLine("-m".Compile().Evaluate(new { m = 12 }));//-12
 Console.WriteLine("!m".Compile().Evaluate(new { m = 12 }));//False
 ```
 ### 清除内置的一元操作符
-  [**Yacep**](https://github.com/tupac-amaru/yacep) 支持将内置的三个一元操作符清除掉 
+  [**Yacep**](https://github.com/tupac-amaru/yacep) 支持将内置的3个一元操作符清除掉 
  使用new方法创建的ParseOption会不带任何内置一元操作符, 在调用 [ParseOption.CreateOption](https://github.com/tupac-amaru/yacep/blob/5a07c712cfcd5b678960458fdf305ef3ddbd9cfe/src/TupacAmaru.Yacep/ParseOption.cs#L119) 方法的时候设置参数 `addDefaultUnaryOperators` 为 `false` 则不会添加任何内置一元操作符
 
 ### 自定义一元操作符 [代码](https://github.com/tupac-amaru/yacep/blob/_resource/sample_codes/sample05)
+
+**重要!!!** 一元操作符不能包含空格
 
 - 添加符号为一元操作符
 ```csharp
@@ -225,4 +229,26 @@ var option = new ParseOption()
 Console.WriteLine("LengthOf'hello'".Compile(option).EvaluateAs<int>()); //5
 ```
 
+***
+
 ### 自定义二元操作符
+### 内置的二元操作符
+  [**Yacep**](https://github.com/tupac-amaru/yacep) 内置了13个二元操作符( [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/BinaryOperators.cs) )
+
+重要!!! Yacep 中，小于等于0的数，空字符串以及为null的对象在转换为bool值的时候等于`false`。大于0的数，不为空的字符串，不为null的对象，在转换为bool值的时候等于`true`,以下二元操作符中的或和与操作,都会按照这个规则转换
+
+|符号|释义|操作|优先级|
+|-|-|-|-|
+|&#124;&#124;|或,|[或操作](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/boolean-logical-operators#conditional-logical-or-operator-)|1|
+|&&|与|[与操作](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/boolean-logical-operators#conditional-logical-and-operator-)|2|
+|==|相等判定|[相等运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/equality-operators#equality-operator-)|3|
+|!=|不相等判定|[不相等运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/equality-operators#inequality-operator-)|3|
+|<|小于判定|[小于运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/comparison-operators#less-than-operator-)|4|
+|>|大于判定|[大于运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/comparison-operators#greater-than-operator-)|4|
+|<=|小于等于判定|[小于等于运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/comparison-operators#less-than-or-equal-operator-)|4|
+|>=|大于等于判定|[小于等于运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/comparison-operators#greater-than-or-equal-operator-)|4|
+|+|加运算符,支持数值与数值相加,也支持字符串相加|[加运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/addition-operator)|5|
+|-|减运算符|[减运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/subtraction-operator)|5|
+|*|乘运算符,支持数值与数值相乘,也支持字符串与数值相乘(表重复字符串的次数)|[乘运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/arithmetic-operators#multiplication-operator-)|6|
+|/|除运算符|[除运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/arithmetic-operators#division-operator-)|6|
+|%|求余运算符|[求余运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/arithmetic-operators#remainder-operator-)|6|
