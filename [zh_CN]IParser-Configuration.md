@@ -133,7 +133,27 @@ Console.WriteLine("111".Compile(new ParseOption()
 
 ***
 
-## 配置一元操作符
+## 自定义字面值
+### 内置的字面值
+  [**Yacep**](https://github.com/tupac-amaru/yacep) 内置了三个字面值( [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/Literals.cs) )
+
+|字面值|释义|
+|-|-|
+|true|Bool值true|
+|false|Bool值false|
+|null|null|
+
+### 清除内置的字面量
+  [**Yacep**](https://github.com/tupac-amaru/yacep) 支持将内置的三个字面量清除掉
+ 使用new方法创建的ParseOption会不带任何内置字面量, 在调用 [ParseOption.CreateOption](https://github.com/tupac-amaru/yacep/blob/5a07c712cfcd5b678960458fdf305ef3ddbd9cfe/src/TupacAmaru.Yacep/ParseOption.cs#L119) 方法的时候设置参数 `addDefaultLiteralValues` 为 `false` 则不会添加任何内置字面量
+
+### 自定义字面量 [代码](https://github.com/tupac-amaru/yacep/blob/_resource/sample_codes/sample06)
+
+
+
+***
+ 
+## 自定义一元操作符
 ### 内置的一元操作符
   [**Yacep**](https://github.com/tupac-amaru/yacep) 内置了三个一元操作符( [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/UnaryOperators.cs) )
 
@@ -155,9 +175,10 @@ Console.WriteLine("-m".Compile().Evaluate(new { m = 12 }));//-12
 Console.WriteLine("!m".Compile().Evaluate(new { m = 12 }));//False
 ```
 ### 清除内置的一元操作符
-  [**Yacep**](https://github.com/tupac-amaru/yacep) 支持将内置的三个一元操作符清除掉
+  [**Yacep**](https://github.com/tupac-amaru/yacep) 支持将内置的三个一元操作符清除掉 
+ 使用new方法创建的ParseOption会不带任何内置一元操作符, 在调用 [ParseOption.CreateOption](https://github.com/tupac-amaru/yacep/blob/5a07c712cfcd5b678960458fdf305ef3ddbd9cfe/src/TupacAmaru.Yacep/ParseOption.cs#L119) 方法的时候设置参数 `addDefaultUnaryOperators` 为 `false` 则不会添加任何内置一元操作符
 
-### 自定义一元操作符
+### 自定义一元操作符 [代码](https://github.com/tupac-amaru/yacep/blob/_resource/sample_codes/sample05)
 
 - 添加符号为一元操作符
 ```csharp
@@ -183,3 +204,5 @@ var option = new ParseOption()
     .AsReadOnly();
 Console.WriteLine("LengthOf'hello'".Compile(option).EvaluateAs<int>()); //5
 ```
+
+### 自定义二元操作符
