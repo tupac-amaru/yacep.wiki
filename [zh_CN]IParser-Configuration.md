@@ -149,7 +149,7 @@ Console.WriteLine("111".Compile(new ParseOption()
 
 ### 自定义字面量 [代码](https://github.com/tupac-amaru/yacep/tree/_resource/sample_codes/sample06)
 
-**重要!!!** 字面量不能包含空格,字面量的值不能是委托类型
+**重要!!!** 字面量不能包含空格,字面量的值不能是委托类型. 在使用字面量时, [**Yacep**](https://github.com/tupac-amaru/yacep) 区分大小写. 所以字面量`true`和`True`可以定义为两个不同字面量.
 
 - 添加符号为字面量
 ```csharp
@@ -202,7 +202,7 @@ Console.WriteLine("!m".Compile().Evaluate(new { m = 12 }));//False
 
 ### 自定义一元操作符 [代码](https://github.com/tupac-amaru/yacep/blob/_resource/sample_codes/sample05)
 
-**重要!!!** 一元操作符不能包含空格
+**重要!!!** 一元操作符不能包含空格. 在使用一元操作符时, [**Yacep**](https://github.com/tupac-amaru/yacep) 区分大小写. 
 
 - 添加符号为一元操作符
 ```csharp
@@ -221,7 +221,7 @@ Console.WriteLine("L'hello'".Compile(option).EvaluateAs<int>()); //5
 ```
 - 添加字符串为一元操作符(_不推荐_)
 
-  不推荐添加字符串为一元操作符,这种情况会降低表达式的可读性,推荐使用自定义函数
+  不推荐添加字符串为一元操作符,这种情况会降低表达式的可读性,推荐使用[自定义函数](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#%E8%87%AA%E5%AE%9A%E4%B9%89%E5%87%BD%E6%95%B0)
 ```csharp
 var option = new ParseOption()
     .AddUnaryOperator("LengthOf", value => (value as string)?.Length ?? 0) //获取字符串长度
@@ -260,7 +260,7 @@ Console.WriteLine("LengthOf'hello'".Compile(option).EvaluateAs<int>()); //5
 
 ### 自定义二元操作符 [代码](https://github.com/tupac-amaru/yacep/blob/_resource/sample_codes/sample07)
 
-**重要!!!** 二元操作符不能包含空格, 且in作为内置的表达式类型不能被重新定义为二元操作符
+**重要!!!** 二元操作符不能包含空格, 且in作为内置的表达式类型不能被重新定义为二元操作符. 在使用二元操作符时, [**Yacep**](https://github.com/tupac-amaru/yacep) 区分大小写.
 
 - 添加符号为二元操作符
 ```csharp
@@ -288,6 +288,29 @@ Console.WriteLine("'hello' concat 'world'".Compile(new ParseOption()
 
 ***
 
-### 自定义函数
-### 内置的二元操作符
-  [**Yacep**](https://github.com/tupac-amaru/yacep) 内置了13个二元操作符( [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/BinaryOperators.cs) )
+## 自定义函数
+### 内置的函数
+  [**Yacep**](https://github.com/tupac-amaru/yacep) 内置了两类函数, 一类是统计类函数( [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/StatisticsFunctions.cs) ), 一类是日期函数( [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/DateAndTimeFunctions.cs) )
+
+#### 5个统计类函数 [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/StatisticsFunctions.cs) 
+|函数|释义|操作|
+|-|-|-|
+|len|取长度|获取集合的长度|
+|max|最大值|求一个数值数组中最大的值|
+|min|最小值|求一个数值数组中最小的值|
+|sum|求和|求一个数值数组的和|
+|avg|均值|求一个数值数组的均值|
+
+#### 9个日期函数 [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/DateAndTimeFunctions.cs)
+
+|函数|释义|操作|返回值类型|
+|-|-|-|-|
+|now|获取当前日期及时间|默认的格式为`yyyy/MM/dd HH:mm:ss`|字符串|
+|today|获取当前日期|默认的格式为`yyyy/MM/dd`|字符串|
+|time|获取当前时间|默认的格式为`HH:mm:ss`|字符串|
+|year|获取当前年的数值|等同于`DateTime.Now.Year`|数值| 
+|month|获取当前月的数值|等同于`DateTime.Now.Month`|数值| 
+|day|获取当前日的数值|等同于`DateTime.Now.Day`|数值| 
+|hour|获取当前小时的数值|等同于`DateTime.Now.Hour`|数值| 
+|minute|获取当前分钟的数值|等同于`DateTime.Now.Minute`|数值| 
+|second|获取当前秒的数值|等同于`DateTime.Now.Second`|数值| 
