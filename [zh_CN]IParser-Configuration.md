@@ -2,7 +2,7 @@
 
 ## [ReadOnlyParseOption](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ReadOnlyParseOption.cs)
 
-### 为什么配置时只读的？  
+### 为什么配置是只读的？  
    为了保证在 [**Yacep**](https://github.com/tupac-amaru/yacep) 分析的结果在转换为可执行代码时尽量少出现一些问题， [ReadOnlyParseOption](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/ReadOnlyParseOption.cs) 对象一旦创建，其内部的属性都是只读的。
 
 ### 可以配置哪些功能？  
