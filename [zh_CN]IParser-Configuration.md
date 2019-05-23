@@ -320,3 +320,30 @@ Console.WriteLine("'hello' concat 'world'".Compile(new ParseOption()
   [**Yacep**](https://github.com/tupac-amaru/yacep) 支持将内置的14个二元操作符清除掉 
  使用new方法创建的ParseOption会不带任何内置一元操作符, 在调用 [ParseOption.CreateOption](https://github.com/tupac-amaru/yacep/blob/5a07c712cfcd5b678960458fdf305ef3ddbd9cfe/src/TupacAmaru.Yacep/ParseOption.cs#L119) 方法的时候设置参数 `addStatisticsFunctions` 为 `false` 则不会添加任何内置的统计类函数,设置参数 `addDateAndTimeFunctions` 为 `false` 则不会添加任何内置的日期类函数
 
+### 自定义函数 [代码](https://github.com/tupac-amaru/yacep/blob/_resource/sample_codes/sample08)
+
+**重要!!!** 函数名不能包含空格, 且in作为内置的表达式类型不能被重新定义为函数. 在调用函数时, [**Yacep**](https://github.com/tupac-amaru/yacep) 区分大小写.
+
+- 添加符号为函数
+```csharp
+Console.WriteLine("$('body')".Compile(new ParseOption()
+           .AddNakedFunction("$", values => $"find {values[0]} in dom") //拼接字符串
+           .AsReadOnly())
+       .EvaluateAs<string>()); //find body in dom
+```
+
+- 添加字符为二元操作符
+```csharp
+Console.WriteLine("J('body')".Compile(new ParseOption()
+          .AddNakedFunction("J", values => $"find {values[0]} in dom") //拼接字符串
+          .AsReadOnly())
+      .EvaluateAs<string>()); //find body in dom
+```
+- 添加字符串为二元操作符
+ 
+```csharp
+Console.WriteLine("jQuery('body')".Compile(new ParseOption()
+           .AddNakedFunction("jQuery", values => $"find {values[0]} in dom") //拼接字符串
+           .AsReadOnly())
+       .EvaluateAs<string>()); //find body in dom
+```
