@@ -11,6 +11,8 @@
 ## 词法分析配置
 
 * [配置对象](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#readonlyparseoption)
+    * [为什么配置是只读的](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%85%8D%E7%BD%AE%E6%98%AF%E5%8F%AA%E8%AF%BB%E7%9A%84)
+    * [可以配置哪些功能](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#%E5%8F%AF%E4%BB%A5%E9%85%8D%E7%BD%AE%E5%93%AA%E4%BA%9B%E5%8A%9F%E8%83%BD)
 * [辅助配置类](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#%E8%BE%85%E5%8A%A9%E7%B1%BB-parseoption-%E5%92%8C-parseoptionextension)
 * [禁止能力](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#%E7%A6%81%E6%AD%A2%E8%83%BD%E5%8A%9B) 
     * [数组表达式](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#%E4%B8%8D%E5%85%81%E8%AE%B8%E5%AF%B9%E6%95%B0%E7%BB%84%E8%A1%A8%E8%BE%BE%E5%BC%8F%E8%BF%9B%E8%A1%8C%E5%88%86%E6%9E%90%E8%A7%A3%E6%9E%90)
