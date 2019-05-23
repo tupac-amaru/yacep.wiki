@@ -2,6 +2,7 @@
 ## 新手入门
 * [使用之前](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DGetting-Started#%E4%BD%BF%E7%94%A8%E4%B9%8B%E5%89%8D)
 * [核心功能](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DGetting-Started#%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD)
+    * [核心对象](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DGetting-Started#%E6%A0%B8%E5%BF%83%E5%AF%B9%E8%B1%A1)
     * [5种Token](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DGetting-Started#5%E7%A7%8Dtoken)
     * [7种表达式](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DGetting-Started#7%E7%A7%8D%E8%A1%A8%E8%BE%BE%E5%BC%8F)
 * [下载 Yacep](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DGetting-Started#%E4%B8%8B%E8%BD%BD-yacep)
