@@ -235,7 +235,7 @@ Console.WriteLine("LengthOf'hello'".Compile(option).EvaluateAs<int>()); //5
 ### 内置的二元操作符
   [**Yacep**](https://github.com/tupac-amaru/yacep) 内置了13个二元操作符( [实现代码](https://github.com/tupac-amaru/yacep/blob/master/src/TupacAmaru.Yacep/BuiltIn/BinaryOperators.cs) )
 
-重要!!! Yacep 中，小于等于0的数，空字符串以及为null的对象在转换为bool值的时候等于`false`。大于0的数，不为空的字符串，不为null的对象，在转换为bool值的时候等于`true`,以下二元操作符中的或和与操作,都会按照这个规则转换
+重要!!! Yacep 中，小于等于0的数，空字符串以及为null的对象在转换为bool值的时候等于`false`。大于0的数，不为空的字符串，不为null的对象，在转换为bool值的时候等于`true`,以下二元操作符中的或和与操作,都会按照这个规则转换。
 
 |符号|释义|操作|优先级|
 |-|-|-|-|
@@ -252,3 +252,38 @@ Console.WriteLine("LengthOf'hello'".Compile(option).EvaluateAs<int>()); //5
 |*|乘运算符,支持数值与数值相乘<br/>也支持字符串与数值相乘(表重复字符串的次数)|[乘运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/arithmetic-operators#multiplication-operator-)|6|
 |/|除运算符|[除运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/arithmetic-operators#division-operator-)|6|
 |%|求余运算符|[求余运算符](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/arithmetic-operators#remainder-operator-)|6|
+
+### 清除内置的二元操作符
+  [**Yacep**](https://github.com/tupac-amaru/yacep) 支持将内置的13个二元操作符清除掉 
+ 使用new方法创建的ParseOption会不带任何内置一元操作符, 在调用 [ParseOption.CreateOption](https://github.com/tupac-amaru/yacep/blob/5a07c712cfcd5b678960458fdf305ef3ddbd9cfe/src/TupacAmaru.Yacep/ParseOption.cs#L119) 方法的时候设置参数 `addDefaultBinaryOperators` 为 `false` 则不会添加任何内置一元操作符
+
+
+### 自定义二元操作符 [代码](https://github.com/tupac-amaru/yacep/blob/_resource/sample_codes/sample07)
+
+**重要!!!** 二元操作符不能包含空格, 且in作为内置的表达式类型不能被重新定义为二元操作符
+
+- 添加符号为二元操作符
+```csharp
+Console.WriteLine("'b'@'abc'".Compile(new ParseOption()
+                       .AddBinaryOperator("@", (a, b) => (b as string)?.IndexOf(a as string) ?? 0, 10) //获取子串位置
+                       .AsReadOnly())
+                   .EvaluateAs<double>()); //1
+```
+
+- 添加字符为二元操作符
+```csharp
+Console.WriteLine("'b'I'abc'".Compile(new ParseOption()
+                       .AddBinaryOperator("I", (a, b) => (b as string)?.IndexOf(a as string) ?? 0, 10) //获取子串位置
+                       .AsReadOnly())
+                   .EvaluateAs<double>()); //1
+```
+- 添加字符串为二元操作符
+ 
+```csharp
+Console.WriteLine("'hello' concat 'world'".Compile(new ParseOption()
+           .AddBinaryOperator("concat", (a, b) => $"{a}, {b}", 10) //连接字符串
+           .AsReadOnly())
+       .EvaluateAs<string>()); //hello, world
+```
+
+***
