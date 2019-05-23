@@ -7,7 +7,7 @@
 * [下载 Yacep](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DGetting-Started#%E4%B8%8B%E8%BD%BD-yacep)
 * [使用Parser分析字符串获取对应的抽象语法树](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DGetting-Started#%E4%BD%BF%E7%94%A8parser%E5%88%86%E6%9E%90%E5%AD%97%E7%AC%A6%E4%B8%B2%E8%8E%B7%E5%8F%96%E5%AF%B9%E5%BA%94%E7%9A%84%E6%8A%BD%E8%B1%A1%E8%AF%AD%E6%B3%95%E6%A0%91-%E4%BB%A3%E7%A0%81)
 * [使用Compiler转换抽象语法树为可执行代码](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DGetting-Started#%E4%BD%BF%E7%94%A8compiler%E8%BD%AC%E6%8D%A2%E6%8A%BD%E8%B1%A1%E8%AF%AD%E6%B3%95%E6%A0%91%E4%B8%BA%E5%8F%AF%E6%89%A7%E8%A1%8C%E4%BB%A3%E7%A0%81-%E4%BB%A3%E7%A0%81)
-## IParser配置
+## 词法分析配置
 
 * [配置对象](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#readonlyparseoption)
 * [辅助配置类](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#%E8%BE%85%E5%8A%A9%E7%B1%BB-parseoption-%E5%92%8C-parseoptionextension)
