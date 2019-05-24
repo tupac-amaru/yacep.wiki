@@ -1,3 +1,13 @@
+# 解析器试玩
+
+**地址**: http://yacep.datasark.com/index.html
+
+**注**: 网站运行在[VirMach](https://virmach.com/)的服务器上(型号:SSD256),具体配置如下:
+
+![VirMach](https://raw.githubusercontent.com/tupac-amaru/yacep/_resource/virmach.png)
+
+因为这个服务器主要是用来做一些_连通世界事情_,除开操作系统(CentOS 7 x86_64 Minimal v2)和一些必要的软件,这个机器常年空闲的内存不到20M, 所以如果出现网站不能访问的情况请多刷新几次试试:)
+
 # 中文
 ## 新手入门
 * [使用之前](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DGetting-Started#%E4%BD%BF%E7%94%A8%E4%B9%8B%E5%89%8D)
