@@ -3,7 +3,7 @@
 
 如果您需要一个支持多行且包含上下文的解析器，推荐您在 [**IronLanguages**](https://github.com/IronLanguages) 中找一个喜欢的语言类型。
 
-[**Yacep**](https://github.com/tupac-amaru/yacep)[可读为:耶思普] 基于 [**netstandard2.0**](https://github.com/dotnet/standard/blob/master/docs/versions/netstandard2.0.md) 构建，所以它支持的平台情况如下：
+[**Yacep**](https://github.com/tupac-amaru/yacep) 基于 [**netstandard2.0**](https://github.com/dotnet/standard/blob/master/docs/versions/netstandard2.0.md) 构建，所以它支持的平台情况如下：
 * .NET Core 2.0 
 * .NET Framework 4.6.1
 * Mono 5.4
