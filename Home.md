@@ -2,11 +2,11 @@
 
 **地址**: http://yacep.datasark.com/index.html
 
-**注**: 网站运行在[VirMach](https://virmach.com/)的服务器上(型号:SSD256),具体配置如下:
+**注**: 网站([源码](https://github.com/tupac-amaru/yacep/tree/_resource/tools/ASTViewer))运行在[VirMach](https://virmach.com/)的服务器上(型号:SSD256),具体配置如下:
 
 ![VirMach](https://raw.githubusercontent.com/tupac-amaru/yacep/_resource/virmach.png)
 
-因为这个服务器主要是用来做一些_连通世界事情_,除开操作系统(CentOS 7 x86_64 Minimal v2)和一些必要的软件,这个机器常年空闲的内存不到20M, 所以如果出现网站不能访问的情况请多刷新几次试试:)
+因为这个服务器主要是用来做一些 _连通世界事情_ , 为保障操作系统(CentOS 7 x86_64 Minimal v2)和一些必要的软件的运行, 这个机器常年空闲的内存不到20M, 所以如果出现网站不能访问的情况请多刷新几次试试:)
 
 # 中文
 ## 新手入门
