@@ -1,13 +1,3 @@
-# 解析器试玩
-
-**地址**: http://yacep.datasark.com/index.html
-
-**注**: 网站([源码](https://github.com/tupac-amaru/yacep/tree/_resource/tools/ASTViewer))运行在[VirMach](https://virmach.com/)的服务器上(型号:SSD256),具体配置如下:
-
-![VirMach](https://raw.githubusercontent.com/tupac-amaru/yacep/_resource/virmach.png)
-
-因为这个服务器主要是用来做一些 _连通世界事情_ , 为保障操作系统(CentOS 7 x86_64 Minimal v2)和一些必要的软件的运行, 这个机器常年空闲的内存不到20M, 所以如果出现网站不能访问的情况, 请多刷新几次试试 :)
-
 # 中文
 ## 新手入门
 * [使用之前](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DGetting-Started#%E4%BD%BF%E7%94%A8%E4%B9%8B%E5%89%8D)
@@ -19,6 +9,15 @@
 * [使用Parser分析字符串获取对应的抽象语法树](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DGetting-Started#%E4%BD%BF%E7%94%A8parser%E5%88%86%E6%9E%90%E5%AD%97%E7%AC%A6%E4%B8%B2%E8%8E%B7%E5%8F%96%E5%AF%B9%E5%BA%94%E7%9A%84%E6%8A%BD%E8%B1%A1%E8%AF%AD%E6%B3%95%E6%A0%91-%E4%BB%A3%E7%A0%81)
 * [使用Compiler转换抽象语法树为可执行代码](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DGetting-Started#%E4%BD%BF%E7%94%A8compiler%E8%BD%AC%E6%8D%A2%E6%8A%BD%E8%B1%A1%E8%AF%AD%E6%B3%95%E6%A0%91%E4%B8%BA%E5%8F%AF%E6%89%A7%E8%A1%8C%E4%BB%A3%E7%A0%81-%E4%BB%A3%E7%A0%81)
 
+## 解析器试玩
+
+**地址**: http://yacep.datasark.com/index.html
+
+**注**: 网站([源码](https://github.com/tupac-amaru/yacep/tree/_resource/tools/ASTViewer))运行在[VirMach](https://virmach.com/)的服务器上(型号:SSD256),具体配置如下:
+
+![VirMach](https://raw.githubusercontent.com/tupac-amaru/yacep/_resource/virmach.png)
+
+因为这个服务器主要是用来做一些 _连通世界事情_ , 为保障操作系统(CentOS 7 x86_64 Minimal v2)和一些必要的软件的运行, 这个机器常年空闲的内存不到20M, 所以如果出现网站不能访问的情况, 请多刷新几次试试 :)
 ## 词法分析配置
 
 * [配置对象](https://github.com/tupac-amaru/yacep/wiki/%5Bzh_CN%5DIParser-Configuration#readonlyparseoption)
