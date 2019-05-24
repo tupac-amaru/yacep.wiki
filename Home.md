@@ -13,7 +13,7 @@
 
 **地址**: http://yacep.datasark.com/index.html
 
-**注**: 网站([源码](https://github.com/tupac-amaru/yacep/tree/_resource/tools/ASTViewer))运行在[VirMach](https://virmach.com/)的服务器上(型号:SSD256),具体配置如下:
+网站([源码](https://github.com/tupac-amaru/yacep/tree/_resource/tools/ASTViewer))运行在[VirMach](https://virmach.com/)的服务器上(型号:SSD256),具体配置如下:
 
 ![VirMach](https://raw.githubusercontent.com/tupac-amaru/yacep/_resource/virmach.png)
 
